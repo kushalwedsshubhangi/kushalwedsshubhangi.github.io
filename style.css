@@ -192,7 +192,13 @@ a { color: inherit; }
   font-family: var(--script);
   color: var(--maroon);
   font-size: clamp(1.8rem, 5vw, 2.6rem);
-  margin: 0.5rem 0;
+  margin: 0.2rem 0;
+}
+.amp-divider {
+  font-family: var(--serif);
+  color: var(--gold);
+  font-size: 1.3rem;
+  margin: 0.1rem 0;
 }
 .amp-small { color: var(--gold); font-family: var(--serif); font-size: 0.7em; }
 
