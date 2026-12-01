@@ -18,10 +18,9 @@ Static site for the wedding, built to be hosted free on GitHub Pages at
 
 ## Things to fill in before sharing
 
-- **RSVP Google Form** — create a free Google Form, then in `index.html`
-  find the `TO ENABLE THE GOOGLE FORM` comment, delete the placeholder
-  `<div class="form-placeholder">` block, and uncomment the `<iframe>` block
-  below it with your form's embed URL.
+- **RSVP Google Form** — already embedded (`forms.gle/2Wawn3dK2KqvDhzW6`). To
+  swap it for a different form later, replace the `iframe src` in the RSVP
+  section with your new form's embed URL (Send → the `<>` tab → embed link).
 - **Wedding playlist** — in `index.html`, find `PLACEHOLDER_PLAYLIST_ID`
   and replace it with your YouTube playlist's ID (from the `list=` part of
   its URL).
