@@ -261,10 +261,16 @@ a { color: inherit; }
 }
 
 .gallery-note { color: var(--ink-soft); }
+.gallery-grid-single {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
 .gallery-single {
   width: 220px;
   max-width: 60vw;
-  margin: 1.5rem auto 0;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid rgba(182,138,62,0.35);
