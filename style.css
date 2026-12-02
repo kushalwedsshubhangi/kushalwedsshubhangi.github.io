@@ -199,29 +199,6 @@ a { color: inherit; }
   border-bottom: 1px solid rgba(182,138,62,0.25);
   max-width: none;
 }
-.invite-portrait {
-  position: relative;
-  width: min(300px, 62vw);
-  aspect-ratio: 757 / 994;
-  margin: 0 auto 1.5rem;
-}
-.invite-portrait-photo {
-  position: absolute;
-  top: 14%;
-  left: 13%;
-  width: 74%;
-  height: 72%;
-  object-fit: contain;
-  object-position: center bottom;
-}
-.invite-portrait-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 .ornament { color: var(--gold); font-size: 1.3rem; margin-bottom: 1rem; }
 .ornament.bottom { margin-top: 1rem; margin-bottom: 0; }
 .formal-line {
@@ -273,21 +250,7 @@ a { color: inherit; }
 .event-time { margin: 0.2rem 0; color: var(--ink-soft); }
 .venue-note { color: var(--ink-soft); }
 
-.venue-section { position: relative; overflow: hidden; }
-.venue-peacock {
-  position: absolute;
-  bottom: -1.5rem;
-  right: -2rem;
-  width: clamp(140px, 22vw, 240px);
-  height: auto;
-  opacity: 0.85;
-  pointer-events: none;
-  transform: rotate(-4deg);
-  filter: drop-shadow(0 8px 18px rgba(122,22,56,0.12));
-}
-@media (max-width: 680px) {
-  .venue-peacock { width: clamp(90px, 28vw, 140px); opacity: 0.6; bottom: -0.75rem; right: -1rem; }
-}
+.venue-section { position: relative; }
 
 .venue-name {
   font-family: var(--serif);
