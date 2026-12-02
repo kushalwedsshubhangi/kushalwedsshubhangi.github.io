@@ -17,9 +17,11 @@ automatically within a minute or two. No manual deploy step needed.
   To swap it for a different form, replace the `iframe src` in that section
   with your new form's embed URL (Send → the `<>` tab → embed link).
 - **Ceremony video**: the "Baat Pakki Ceremony Highlights" section embeds a
-  Google Drive video via its `/preview` iframe URL. To swap it for a new
-  video, replace that file's ID in the `iframe src`, or share a new file and
-  update the ID.
+  YouTube video (uploaded Unlisted) via its `/embed/<video-id>` iframe URL.
+  Google Drive's `/preview` embed was tried first but Drive blocks it for
+  files over ~100MB with a virus-scan interstitial for anyone not signed
+  into the owner's account; YouTube Unlisted avoids that entirely. To swap
+  the video, replace the video ID in the `iframe src`.
 - **Gallery photos**: shown via `.gallery-single` blocks in `index.html`,
   backed by files in `photos/`. Add more blocks/files as new photos come in.
 - **Venue map**: the embedded Google Map searches for "Kalwar Hills Resort
