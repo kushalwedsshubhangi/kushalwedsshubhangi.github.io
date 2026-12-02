@@ -36,3 +36,4 @@ Just open `index.html` in a browser, no build step needed.
 ## Live domain
 
 Currently live at `https://kushalwedsshubhangi.vercel.app/`.
+# Deploy check Wed, Dec  2, 2026 11:26:26 PM
