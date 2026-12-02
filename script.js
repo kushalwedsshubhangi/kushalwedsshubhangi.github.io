@@ -72,23 +72,30 @@
 
   var autoScrollTimer = null;
   var isPaused = false;
-  var autoScrollStarted = false;
 
   function advance() {
-    if (isPaused) return;
+    if (isPaused || document.hidden) return;
     activeIndex = (activeIndex + 1) % items.length;
     scrollToIndex(activeIndex);
     setActiveDot(activeIndex);
   }
 
   function startAutoScroll() {
-    if (autoScrollStarted) return;
-    autoScrollStarted = true;
-    stopAutoScroll();
-    autoScrollTimer = setInterval(advance, 5000);
+    if (autoScrollTimer) return;
+    autoScrollTimer = setInterval(advance, 3000);
   }
   function stopAutoScroll() {
-    if (autoScrollTimer) clearInterval(autoScrollTimer);
+    clearInterval(autoScrollTimer);
+    autoScrollTimer = null;
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) startAutoScroll();
+      else stopAutoScroll();
+    }, { threshold: 0.4 }).observe(track);
+  } else {
+    startAutoScroll();
   }
 
   ["mouseenter", "touchstart", "pointerdown"].forEach(function (evt) {
@@ -115,10 +122,6 @@
       setActiveDot(closest);
     }, 120);
   }, { passive: true });
-
-  document.addEventListener("visibilitychange", function () {
-    isPaused = document.hidden ? true : isPaused;
-  });
 
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightbox-img");
@@ -151,7 +154,6 @@
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     isPaused = true;
-    startAutoScroll();
   }
 
   function close() {
