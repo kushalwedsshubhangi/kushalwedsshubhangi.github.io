@@ -60,7 +60,11 @@
   function scrollToIndex(index) {
     var item = items[index];
     var target = item.offsetLeft - (track.clientWidth - item.clientWidth) / 2;
+    var pageY = window.scrollY;
     track.scrollTo({ left: target, behavior: "smooth" });
+    if (window.scrollY !== pageY) {
+      window.scrollTo({ top: pageY, left: window.scrollX, behavior: "instant" });
+    }
   }
 
   var activeIndex = 0;

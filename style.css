@@ -189,6 +189,9 @@ a { color: inherit; }
   padding: 4rem 1.5rem;
   text-align: center;
 }
+@media (max-width: 680px) {
+  .section { padding: 2.75rem 1.1rem; }
+}
 
 .invite {
   background: var(--cream-deep);
@@ -308,6 +311,9 @@ a { color: inherit; }
   border: 0;
   display: block;
 }
+@media (max-width: 480px) {
+  .map-wrap iframe { height: 240px; }
+}
 
 .video-wrap {
   margin: 1.5rem 0;
@@ -331,16 +337,20 @@ a { color: inherit; }
   width: 100vw;
   margin-left: calc(-50vw + 50%);
   padding: 0 1.5rem;
+  overflow-anchor: none;
 }
 .gallery-track {
   display: flex;
   gap: 1.1rem;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   padding-bottom: 0.5rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
 }
 .gallery-track::-webkit-scrollbar { display: none; }
 
@@ -520,6 +530,9 @@ a { color: inherit; }
   border: 0;
   display: block;
 }
+@media (max-width: 480px) {
+  .form-wrap iframe { height: 760px; }
+}
 
 .contact-block {
   margin-top: 1rem;
@@ -551,4 +564,8 @@ a { color: inherit; }
 @media (max-width: 480px) {
   body { font-size: 17px; }
   .count-box { min-width: 3.6rem; padding: 0.6rem 0.75rem; }
+  .countdown { gap: 0.5rem; }
+  .schedule-grid { gap: 1rem; }
+  .schedule-card { padding: 1.4rem 1rem; }
+  .hero { padding: 2.5rem 1rem; }
 }
