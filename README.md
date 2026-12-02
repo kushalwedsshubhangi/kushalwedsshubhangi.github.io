@@ -37,3 +37,4 @@ Just open `index.html` in a browser, no build step needed.
 
 Currently live at `https://kushalwedsshubhangi.vercel.app/`.
 # Deploy check Wed, Dec  2, 2026 11:26:26 PM
+# Public repo, deploy retry Wed, Dec  2, 2026 11:29:39 PM
