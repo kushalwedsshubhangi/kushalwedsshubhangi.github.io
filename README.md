@@ -29,6 +29,13 @@ automatically within a minute or two. No manual deploy step needed.
   venue, swap it into the `iframe src` in the Venue section for a more
   precise pin.
 
+## Cache busting
+
+GitHub Pages serves files with `Cache-Control: max-age=600`, so browsers can
+show a stale copy for up to 10 minutes (Vercel revalidates every request).
+Asset links in `index.html` carry a `?v=<version>` suffix — bump it whenever
+`style.css`, `script.js`, the logo, favicons or `og-image.jpg` change.
+
 ## Local preview
 
 Just open `index.html` in a browser, no build step needed.
