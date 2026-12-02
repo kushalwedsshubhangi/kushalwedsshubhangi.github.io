@@ -58,7 +58,9 @@
   }
 
   function scrollToIndex(index) {
-    items[index].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    var item = items[index];
+    var target = item.offsetLeft - (track.clientWidth - item.clientWidth) / 2;
+    track.scrollTo({ left: target, behavior: "smooth" });
   }
 
   var activeIndex = 0;
@@ -66,6 +68,7 @@
 
   var autoScrollTimer = null;
   var isPaused = false;
+  var autoScrollStarted = false;
 
   function advance() {
     if (isPaused) return;
@@ -75,14 +78,14 @@
   }
 
   function startAutoScroll() {
+    if (autoScrollStarted) return;
+    autoScrollStarted = true;
     stopAutoScroll();
     autoScrollTimer = setInterval(advance, 5000);
   }
   function stopAutoScroll() {
     if (autoScrollTimer) clearInterval(autoScrollTimer);
   }
-
-  startAutoScroll();
 
   ["mouseenter", "touchstart", "pointerdown"].forEach(function (evt) {
     track.addEventListener(evt, function () { isPaused = true; }, { passive: true });
@@ -144,6 +147,7 @@
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     isPaused = true;
+    startAutoScroll();
   }
 
   function close() {
