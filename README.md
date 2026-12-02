@@ -32,3 +32,7 @@ automatically within a minute or two. No manual deploy step needed.
 ## Local preview
 
 Just open `index.html` in a browser, no build step needed.
+
+## Live domain
+
+Currently live at `https://kushalwedsshubhangi.vercel.app/`.
